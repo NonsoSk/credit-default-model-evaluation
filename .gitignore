@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Data are fetched by scripts/download_data.py and rebuilt by the prepare stage
+data/raw/
+data/processed/
+
+# Score arrays; the JSON results beside them are committed
+outputs/*.npz
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.synctex.gz
+
+.DS_Store
