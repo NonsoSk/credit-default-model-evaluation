@@ -1,0 +1,217 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\graphicspath{{../reports/figures/}}
+\input{../reports/generated/numbers.tex}
+\input{../reports/meta.tex}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{mid}{HTML}{595959}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{normal text}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{itemize items}{\textendash}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{mid}\insertframenumber\ /\ \inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+\setlength{\parskip}{4pt}
+
+\newcommand{\aside}[1]{{\footnotesize\color{mid}#1}}
+
+\title{Should a model decide which personal loans to approve?}
+\subtitle{Evaluation of default models on Lending Club loans, 2007--2015}
+\author{\reportauthor}
+\date{\reportdate}
+
+\begin{document}
+
+% 1 ------------------------------------------------------------------------
+\begin{frame}[plain]
+\vspace{2em}
+{\Large\bfseries\color{accent}Should a model decide which personal loans to approve?\par}
+\vspace{0.6em}
+{\large Evaluation of default models on Lending Club loans, 2007--2015\par}
+\vspace{2em}
+\reportauthor\\
+\reportdate\\[1.5em]
+\aside{Findings for a credit committee. Independent analysis of public data.}
+\end{frame}
+
+% 2 ------------------------------------------------------------------------
+\begin{frame}{Recommendation: a logistic scorecard, recalibrated every year}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{It ranks risk better than FICO alone}\\
+AUC \TestAucLr{} against \TestAucFico{} on loans issued in 2015, a year the model
+never saw.
+
+\medskip
+\textbf{It would have cut defaults}\\
+Approving the safest 80\% of applicants: default rate \OpRateLr\%, against
+\OpRateAll\% for approving everyone.
+
+\medskip
+\textbf{The machine-learning model is not worth it}\\
+LightGBM adds \TestDiff{} of AUC. The bar set in advance was 0.01.
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Three conditions}
+\begin{itemize}
+\item Recalibrate on each new vintage: predictions ran \TestMeanCal\% against
+\RateTest\% observed.
+\item Monitor loans over \$10{,}000, which the model under-predicted.
+\item Treat approval figures as estimates for applicants like past approvals only.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 3 ------------------------------------------------------------------------
+\begin{frame}{The question and the data}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Decision}\\
+At application: approve or decline, using only what is known then.
+
+\medskip
+\textbf{Data}\\
+\NLoans{} Lending Club loans, fully repaid or charged off, \DefaultRateAll\%
+charged off (Zenodo, CC-BY-4.0).
+
+\medskip
+\textbf{Inputs}\\
+FICO, debt-to-income, income, loan amount, employment length, purpose, home
+ownership.
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{Deliberately left out}
+\begin{itemize}
+\item Lending Club's grade and rate: they are its own model's output.
+\item State and ZIP code: geography can proxy for race. Including state would add
+only \GeoGain{} of AUC.
+\item Loan descriptions: no longer collected after 2014.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 4 ------------------------------------------------------------------------
+\begin{frame}{Tested the way it would be used: on a later year}
+\begin{columns}[c]
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{fig_vintages.pdf}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{itemize}
+\item Built on 2007--2013 (\NTrain{} loans).
+\item Compared and recalibrated on 2014.
+\item Scored once on 2015 (\NTest{} loans).
+\item 2016--2018 excluded: unfinished loans make their default rates misleading.
+\item Plan and decision rule written before the data were opened.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 5 ------------------------------------------------------------------------
+\begin{frame}{The model separates risk usefully; LightGBM adds almost nothing}
+\centering
+\includegraphics[width=0.82\textwidth]{fig_roc_acceptance.pdf}
+
+\aside{AUC on 2015: logistic \TestAucLr{} (\TestAucLrLo--\TestAucLrHi), LightGBM
+\TestAucGbm, FICO only \TestAucFico. FICO is the strongest input; purpose and
+debt-to-income next.}
+\end{frame}
+
+% 6 ------------------------------------------------------------------------
+\begin{frame}{What it means for the approved book}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\input{../reports/generated/table_acceptance.tex}}
+\end{column}
+\begin{column}{0.36\textwidth}
+At 80\% approval the model declines applicants who account for \OpAvoided\% of
+all defaults; FICO alone, \OpAvoidedFico\%.
+
+\medskip
+The right cut-off depends on interest margins and recoveries, which these data
+do not contain.
+\end{column}
+\end{columns}
+\end{frame}
+
+% 7 ------------------------------------------------------------------------
+\begin{frame}{Probabilities run low as default rates rise}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_calibration.pdf}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\item Defaults rose: \RateTrain\% in training years, \RateValid\% in 2014,
+\RateTest\% in 2015.
+\item As built, the model predicted \TestMeanRaw\% for 2015.
+\item Recalibrated on 2014: \TestMeanCal\%. Order right, level still low.
+\item Any cut-off on predicted probability needs reviewing each year.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 8 ------------------------------------------------------------------------
+\begin{frame}{Larger loans were riskier than the model expected}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_amount.pdf}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\item Loans of \$10{,}000 and above under-predicted by \AmountGapMin{} to \AmountGapMax{} points in 2015.
+\item Loan size added nothing to ranking in earlier years: the relationship
+changed.
+\item Score distribution itself is stable (PSI \PsiScore); loan purpose and
+debt-to-income shifted most.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 9 ------------------------------------------------------------------------
+\begin{frame}{What these results cannot tell us}
+\begin{itemize}
+\item \textbf{Declined applicants.} Every loan here was approved by Lending Club.
+How the model ranks people who were turned away is unknown.
+\item \textbf{Profit.} No interest rates or recoveries, so the cut-off cannot be
+set on expected loss.
+\item \textbf{Timing.} A default in month 3 and in month 30 count the same.
+\item \textbf{Fair lending.} Geography is excluded, but outcomes by protected
+characteristics cannot be tested with these data.
+\end{itemize}
+\end{frame}
+
+% 10 -----------------------------------------------------------------------
+\begin{frame}{Decision requested}
+\begin{enumerate}
+\item Approve the logistic scorecard for a controlled pilot, with LightGBM kept as
+a challenger.
+\item Set the initial cut-off from margin and recovery data, not from these
+default rates alone.
+\item Recalibrate on each newly resolved vintage; review calibration by loan size
+and purpose quarterly.
+\item Before full use: test for disparate impact with the lender's own data, and
+run a small randomised approval sample to measure performance on applicants the
+current process declines.
+\end{enumerate}
+
+\vspace{1em}
+\aside{Full method and results: \texttt{reports/evaluation\_report.pdf}.}
+\end{frame}
+
+\end{document}

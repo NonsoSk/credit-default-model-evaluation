@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\input{../reports/generated/numbers.tex}
+\input{../reports/meta.tex}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\frenchspacing
+\setlength{\emergencystretch}{3em}
+\pagestyle{plain}
+
+\begin{document}
+
+{\large\bfseries Review memo}
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+Document reviewed: & ``Loan Default Prediction Model: Evaluation Results''
+(\texttt{evaluation\_under\_review.md}) \\
+Reviewer: & \reportauthor \\
+Date: & \reportdate \\
+\end{tabularx}
+
+\rule{\textwidth}{0.4pt}
+
+\textbf{Verdict.} Not ready for production, and the two recommendations should not
+be adopted. The model ranks risk about as well as a sound alternative, but the
+evaluation does not show how it would perform on new applications, its
+probabilities are distorted, its headline metrics do not support the conclusions
+drawn from them, and its main business recommendation raises a fair-lending
+problem. I rebuilt the model from the description
+(\texttt{scripts/reproduce\_review.py}); every figure in the document reproduces.
+Revise and resubmit.
+
+\textbf{Issues, in order of severity.}
+
+\begin{tabularx}{\textwidth}{@{}rlX@{}}
+\toprule
+ & Severity & Issue \\
+\midrule
+1 & Major & ZIP-code pricing recommended; ZIP's ``importance'' is an artefact \\
+2 & Major & Random split across 2007--2018 does not test performance on new loans \\
+3 & Major & Class balancing makes the probabilities wrong; 0.5 cut-off has no basis \\
+4 & Major & Accuracy, precision and recall at 0.5 do not support the decision proposed \\
+5 & Moderate & No benchmark and no uncertainty \\
+6 & Moderate & Description flag and recent vintages mix time into the features \\
+\bottomrule
+\end{tabularx}
+
+\textbf{1. The ZIP-code recommendation should be withdrawn.} Pricing or declining
+by ZIP code risks disparate impact on protected groups, since neighbourhood is
+strongly associated with race and ethnicity, and is the kind of practice US
+fair-lending law (ECOA, Regulation B, and redlining enforcement) is aimed at. The
+statistical case is also weaker than it looks. ZIP code has more than 900 levels, and
+gain-based importance rewards a feature with many levels for fitting noise:
+\DocZipShare\% of the gain says little about predictive value. Refitted without ZIP
+code, state and the description flag, on the same split, the model's AUC is
+\DocAucNoGeo, slightly \emph{higher} than \DocAuc. \emph{Fix:} remove geography from
+the model and the recommendation; if location matters, report it as a
+sensitivity analysis and refer the question to compliance. Use permutation or
+drop-column importance, not split gain, to rank features.
+
+\textbf{2. The split does not test what matters.} A random split puts loans from the
+same months in both training and test sets, so the test measures how well the
+model interpolates within periods it has already seen. A lender uses a model on
+applications made after it was built. The split also includes loans issued in 2016
+to 2018 (\DocLateShare\% of the data), when many loans had not finished by the end
+of the records; those vintages contain mainly early defaults and early repayments,
+and their default rates are not representative. \emph{Fix:} split by issue date,
+exclude unresolved vintages, and score once on a later year. Rebuilt that way
+(trained to 2014, scored on 2015), the same recipe has an AUC of \UsedAuc, below
+the logistic scorecard in the companion evaluation (\TestAucLr).
+
+\textbf{3. The probabilities are wrong, and so is the cut-off.} Class balancing
+reweights defaults so that the model behaves as if they were as common as
+repayments. Its average predicted default probability is \DocMeanPred\%, against an
+actual rate of \DocRate\%. Probabilities like these cannot be used for pricing,
+expected loss or a cut-off, and the 0.5 threshold is an artefact of the
+reweighting, not a business choice. \emph{Fix:} train on the actual class mix,
+check calibration (observed against predicted by decile, calibration slope and
+intercept) on a later vintage, and set the cut-off from margins and recoveries.
+
+\textbf{4. The metrics do not support the decision.} Accuracy is \DocAccuracy\%;
+approving every applicant would score \DocApproveAll\%. The proposed rule declines
+\DocFlagged\% of applicants to avoid \DocRecall\% of defaults, and \DocPrecision\% of
+those declined would have defaulted, so more than two good customers are lost for
+every bad loan avoided. Whether that trade is worthwhile depends on margins and
+losses the document does not consider; ``a strong result'' is not an assessment of
+it. \emph{Fix:} report the default rate of the approved book across a range of
+approval rates, so the business can choose the operating point.
+
+\textbf{5. No benchmark and no uncertainty.} An AUC of \DocAuc{} is presented
+without a comparison. FICO score alone reaches \TestAucFico{} on 2015 loans and a
+logistic regression \TestAucLr. Without intervals, small differences between models
+cannot be judged. \emph{Fix:} compare against FICO alone and a simple
+interpretable model on the same out-of-time sample, with bootstrap intervals.
+
+\textbf{6. Time leaks into the features.} Whether the borrower wrote a description
+mostly records when the loan was issued: Lending Club stopped collecting
+descriptions in 2014. Under a random split this gives the model information about
+the vintage; on new applications the flag is always zero. \emph{Fix:} exclude
+variables whose collection changed over the period.
+
+\textbf{What the document gets right.} The choice of features known at application
+is correct, gradient boosting is a reasonable candidate, and the document reports
+AUC rather than accuracy alone. Scored properly, the model ranks risk only
+slightly worse than the recommended scorecard. With an out-of-time evaluation,
+calibrated probabilities and no geography, it would be a credible challenger.
+
+\end{document}

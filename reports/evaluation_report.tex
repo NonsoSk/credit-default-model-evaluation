@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\input{generated/numbers.tex}
+\input{meta.tex}
+
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\frenchspacing
+\setlength{\emergencystretch}{3em}
+
+\title{Evaluation of loan default models for an application-time\\
+granting decision, Lending Club 2007--2015\\[6pt]
+\large Model evaluation report}
+\author{\reportauthor}
+\date{\reportdate}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+This report evaluates three models that estimate, at the time of application, the
+probability that a personal loan will be charged off: FICO score alone, a
+logistic regression, and a gradient-boosted model (LightGBM). They were built on
+loans issued from 2007 to 2013, compared and recalibrated on 2014, and scored once
+on \NTest{} loans issued in 2015.
+
+\textbf{Recommendation: the logistic regression, recalibrated each year on the most
+recent resolved vintage.} On 2015 loans it ranks risk with an AUC of \TestAucLr{}
+(95\% interval \TestAucLrLo{} to \TestAucLrHi), well ahead of FICO alone
+(\TestAucFico). LightGBM ranks marginally better, by \TestDiff{} on 2015 and
+\ValDiff{} on 2014. The gain is statistically real but well short of the 0.01 set
+in advance as the price of a model that is harder to explain to a declined
+applicant.
+
+In use, approving the 80\% of applicants the model rates least risky would have
+cut the default rate of the approved book from \OpRateAll\% to \OpRateLr\%, and
+declined \OpAvoided\% of the loans that went on to default. Ranking by FICO alone
+gives \OpRateFico\% at the same approval rate.
+
+Three findings limit how the model should be used.
+
+\begin{enumerate}
+\item \textbf{Probabilities drift with the economy and the lender's mix.} Default
+rates rose from \RateTrain\% in the training years to \RateValid\% in 2014 and
+\RateTest\% in 2015. Recalibrating on 2014 closed most of the gap, but the model
+still under-predicted 2015 defaults (\TestMeanCal\% predicted against \RateTest\%
+observed). Cut-offs set on predicted probabilities should be reviewed whenever a
+new vintage resolves.
+
+\item \textbf{Calibration is uneven by loan size.} In 2015 the model
+under-predicted defaults on loans of \$10{,}000 or more by between \AmountGapMin{}
+and \AmountGapMax{} percentage points, and over-predicted slightly on small loans, although loan amount added
+nothing to ranking in earlier years. The relationship between loan size and risk
+changed; it should be monitored and the model refitted if it persists.
+
+\item \textbf{The data contain only approved loans.} The model ranks risk among
+applicants that Lending Club's own process accepted. Its effect on applicants
+that process declined is unknown, and the approval figures above are statements
+about the approved population only.
+\end{enumerate}
+
+\section{Data}
+
+The data are the 2024 ``granting model'' release of Lending Club's public loan
+records (Ariza-Garzón, Sanz-Guerrero and Arroyo; Zenodo, CC-BY-4.0): \NLoans{}
+loans issued between 2007 and 2018 with a final status of fully paid or charged
+off, and only the variables known at application. Lending Club's grade and
+interest rate are excluded, because they are the output of its own credit model.
+Overall, \DefaultRateAll\% of the loans were charged off.
+
+The checks in \texttt{data/README.md} found the file complete and consistent with
+its published description. Three issues were handled: \NDtiInvalid{}
+debt-to-income values above 100 (some coded 999) are treated as missing; the
+credit-experience variable is constant except for \NExperienceZero{} loans and is
+not used; and employment length is ``not informed'' for \NEmpMissing{} loans,
+which is kept as its own category.
+
+\textbf{Vintages.} The split is by year of issue (Figure~\ref{fig:vintages}). The
+data keep only loans that had finished by the end of the records, so recent
+vintages are incomplete and biased towards early outcomes: the apparent default
+rate peaks at \RateSixteen\% for 2016 loans and falls to \RateEighteen\% for 2018,
+when few loans had had time to default. These years are excluded. The 2015
+default rate is flat month by month, which suggests it is not materially
+affected; it is the test year.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_vintages.pdf}
+\caption{Default rate and number of loans by year of issue. Years after 2015 are
+incomplete and are not used.}
+\label{fig:vintages}
+\end{figure}
+
+\textbf{Inputs.} FICO score, debt-to-income, income, loan amount, loan-to-income,
+employment length, loan purpose and home ownership. State and 3-digit ZIP code
+are left out: geography can act as a proxy for race and ethnicity, which may not
+be a basis for US credit decisions. Adding state would raise AUC by \GeoGain{} on
+2014 (95\% interval \GeoGainLo{} to \GeoGainHi), so little is lost. The loan
+description is left out because Lending Club stopped collecting it: it is present
+for \DescThirteen\% of 2013 loans and \DescFifteen\% of 2015 loans.
+
+\section{Models and method}
+
+The evaluation plan (\texttt{docs/evaluation\_plan.md}) was committed before the
+data were downloaded; departures from it are in \texttt{DECISIONS.md}.
+
+\begin{itemize}
+\item \textbf{FICO only}: logistic regression on FICO score. This is the benchmark,
+roughly what a lender has without a model.
+\item \textbf{Logistic regression}: numeric inputs clipped at the 0.1st and 99.9th
+percentiles of the training years and entered as cubic splines (\LrKnots{} knots),
+categories one-hot, L2 penalty $C = \LrC$.
+\item \textbf{LightGBM}: \GbmLeaves{} leaves, at least \GbmChild{} loans per leaf,
+\GbmRounds{} trees, constrained so that predicted risk never falls as
+debt-to-income rises or as FICO and income fall.
+\end{itemize}
+
+All three were fitted on 2007--2013 and tuned on 2014. Each was then recalibrated
+on 2014 by Platt scaling (a logistic regression of the outcome on the model's
+log-odds). The choice between the logistic regression and LightGBM was made on
+2014 under the rule fixed in the plan: LightGBM would be preferred only if it
+improved AUC by at least 0.01, with a 95\% bootstrap interval excluding zero, and
+was at least as well calibrated. Its gain on 2014 was \ValDiff{} (\ValDiffLo{} to
+\ValDiffHi), so the logistic regression was chosen. Only then was 2015 scored.
+
+\section{Results on 2015 loans}
+
+\begin{table}[t]
+\centering
+\caption{Ranking and calibration. AUC intervals from 2,000 paired bootstrap
+resamples of loans. Calibration intercept and slope: 0 and 1 are ideal; a positive
+intercept means the model under-predicts defaults.}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/table_models.tex}
+\end{table}
+
+\textbf{Ranking.} The logistic regression's AUC is \TestAucLr{} (Gini \TestGini,
+KS \TestKs), against \TestAucFico{} for FICO alone (Table~\ref{tab:models},
+Figure~\ref{fig:roc}). FICO is the strongest single input (leaving it out costs
+\DropFico{} of AUC on 2014), followed by loan purpose (\DropPurpose) and
+debt-to-income (\DropDti); income and loan amount add nothing once loan-to-income
+is included (Table~\ref{tab:features}). An AUC in the mid-0.6s is typical for
+these data once the lender's own grade is removed; it means the model separates
+risk usefully but far from perfectly, so it supports a cut-off policy, not a
+prediction about any one applicant. Simpler forms do as well: with straight-line
+terms in place of splines the 2014 AUC is \LinearAuc{} against \SplineAuc.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_roc_acceptance.pdf}
+\caption{Left: ROC curves on 2015 loans. Right: default rate among approved loans
+when the lowest-risk share of applicants is approved.}
+\label{fig:roc}
+\end{figure}
+
+\textbf{Use.} Table~\ref{tab:acceptance} turns ranking into decisions. At an 80\%
+approval rate the approved book would have defaulted at \OpRateLr\%, against
+\OpRateAll\% for approving everyone and \OpRateFico\% for ranking by FICO alone.
+The cut-off is a predicted default probability of about \OpCutoff\%. Where to set
+it is a business decision that depends on pricing and recoveries, which are not in
+these data.
+
+\begin{table}[t]
+\centering
+\caption{Default rate of approved 2015 loans by approval rate. ``Defaults
+declined'': share of all defaults among the applicants the logistic model would
+decline.}
+\label{tab:acceptance}
+\small
+\input{generated/table_acceptance.tex}
+\end{table}
+
+\textbf{Calibration.} As fitted on 2007--2013, the model predicted an average
+default rate of \TestMeanRaw\% for 2015 loans, which defaulted at \RateTest\%
+(calibration intercept \TestInterceptRaw). Recalibration on 2014 raised the
+average prediction to \TestMeanCal\% and halved the intercept to \TestIntercept,
+with a slope of \TestSlope, so the ordering of risk is right and the scale is
+too low by a roughly constant amount (Figure~\ref{fig:calibration}). This is the
+continuing rise in default rates, not a flaw in the model. A more flexible
+recalibration (isotonic regression) made almost no difference on 2014 (Brier
+\BrierIso{} against \BrierPlatt).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_calibration.pdf}
+\caption{Observed against predicted default rate by decile of predicted risk,
+2015 loans. Points above the diagonal are under-predicted.}
+\label{fig:calibration}
+\end{figure}
+
+\textbf{Subgroups.} Ranking is similar across loan purposes, home ownership and
+quarters of 2015 (AUC between 0.60 and 0.67 in every group of over 2,000 loans;
+full tables in \texttt{outputs/test.json}). Calibration is not (Figure~\ref{fig:groups}). Loans
+of \$10{,}000 and above were under-predicted by \AmountGapMin{} to \AmountGapMax{} points; small-business
+loans and loans with purpose ``other'' were over-predicted; debt consolidation and
+credit card refinancing, which together make up over 80\% of loans, were
+under-predicted by about two points. For a cut-off policy the size-related pattern
+matters most, because it is systematic and large loans carry most of the money.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig_amount.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig_purpose.pdf}
+\caption{Predicted and observed default rates in 2015 by loan amount and purpose,
+after recalibration.}
+\label{fig:groups}
+\end{figure}
+
+\textbf{Stability.} The population stability index of the model's score between
+the training years and 2015 is \PsiScore, well below the usual 0.1 threshold for
+concern. Among the inputs, loan purpose (\PsiPurpose) and debt-to-income
+(\PsiDti) moved the most, both at the threshold: more debt-consolidation loans and
+higher debt loads in 2015 (Table~\ref{tab:psi}).
+
+\begin{table}[t]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\captionof{table}{Change in 2014 AUC when one input is left out of the logistic
+model.}
+\label{tab:features}
+\small
+\input{generated/table_features.tex}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\captionof{table}{Population stability index, training years against 2015.}
+\label{tab:psi}
+\small
+\input{generated/table_psi.tex}
+\end{minipage}
+\end{table}
+
+\section{Limits and recommendations}
+
+\begin{itemize}
+\item \textbf{Approved applicants only.} All loans were approved by Lending Club.
+Without reject inference, the model's performance on a wider applicant pool, and
+so the effect of any new cut-off, is unknown.
+\item \textbf{No pricing, recoveries or timing.} Charge-off is the outcome. A
+lender would set the cut-off on expected loss and margin, which need interest
+rates, recoveries and the timing of default.
+\item \textbf{Drift.} Recalibrate on each newly resolved vintage, monitor
+calibration by loan size and purpose, and track the stability index of the score
+and of debt-to-income and loan purpose quarterly.
+\item \textbf{Fair lending.} Geography is excluded by design. Outcomes by protected
+characteristics cannot be checked with these data; a lender deploying the model
+would need to test for disparate impact with its own data.
+\end{itemize}
+
+\end{document}
