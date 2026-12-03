@@ -1,0 +1,865 @@
+{
+  "logistic": {
+    "C": 0.01,
+    "n_knots": 8
+  },
+  "lightgbm": {
+    "num_leaves": 15,
+    "min_child_samples": 200,
+    "num_rounds": 300
+  },
+  "logistic_grid": [
+    {
+      "C": 0.01,
+      "n_knots": 5,
+      "auc": 0.6492984632269061
+    },
+    {
+      "C": 0.01,
+      "n_knots": 8,
+      "auc": 0.6494707840705988
+    },
+    {
+      "C": 0.1,
+      "n_knots": 5,
+      "auc": 0.6489057914853408
+    },
+    {
+      "C": 0.1,
+      "n_knots": 8,
+      "auc": 0.6491239252273224
+    },
+    {
+      "C": 1.0,
+      "n_knots": 5,
+      "auc": 0.6489640927772429
+    },
+    {
+      "C": 1.0,
+      "n_knots": 8,
+      "auc": 0.6490269978323139
+    },
+    {
+      "C": 10.0,
+      "n_knots": 5,
+      "auc": 0.6490536414924015
+    },
+    {
+      "C": 10.0,
+      "n_knots": 8,
+      "auc": 0.6490480118072434
+    }
+  ],
+  "lightgbm_grid": [
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 100,
+      "auc": 0.6499612026228029
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 200,
+      "auc": 0.6505056718943769
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 300,
+      "auc": 0.6505930937876581
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 400,
+      "auc": 0.6504329014036045
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 500,
+      "auc": 0.6502259687454695
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 600,
+      "auc": 0.6498535507176275
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 700,
+      "auc": 0.6495525548469269
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 800,
+      "auc": 0.6491858458219135
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 900,
+      "auc": 0.6488790891381889
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1000,
+      "auc": 0.6486285358340439
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1100,
+      "auc": 0.6481686025744501
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1200,
+      "auc": 0.6479781022942932
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1300,
+      "auc": 0.647835953545238
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1400,
+      "auc": 0.6474096832257336
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 200,
+      "num_rounds": 1500,
+      "auc": 0.6471206827506005
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 100,
+      "auc": 0.6497891971803518
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 200,
+      "auc": 0.6503483094419543
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 300,
+      "auc": 0.6503831982005861
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 400,
+      "auc": 0.6502628848450621
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 500,
+      "auc": 0.6498652106154731
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 600,
+      "auc": 0.6494768330444523
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 700,
+      "auc": 0.6491580891105775
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 800,
+      "auc": 0.6488192708624576
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 900,
+      "auc": 0.6484298250399837
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1000,
+      "auc": 0.6480557009478053
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1100,
+      "auc": 0.6477521443448401
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1200,
+      "auc": 0.6475795958968222
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1300,
+      "auc": 0.6472575314368366
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1400,
+      "auc": 0.6469822632006026
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 1000,
+      "num_rounds": 1500,
+      "auc": 0.6467959650878339
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 100,
+      "auc": 0.6495850977921332
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 200,
+      "auc": 0.6502358504720055
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 300,
+      "auc": 0.6503243018926246
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 400,
+      "auc": 0.6502679969623912
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 500,
+      "auc": 0.6497668790039294
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 600,
+      "auc": 0.6495909166913301
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 700,
+      "auc": 0.6493250220277689
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 800,
+      "auc": 0.649167037051812
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 900,
+      "auc": 0.6490762452925561
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1000,
+      "auc": 0.6489055237548204
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1100,
+      "auc": 0.648637062617143
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1200,
+      "auc": 0.6485617369356604
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1300,
+      "auc": 0.6482659793027261
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1400,
+      "auc": 0.6480987718449112
+    },
+    {
+      "num_leaves": 15,
+      "min_child_samples": 5000,
+      "num_rounds": 1500,
+      "auc": 0.6480514169924153
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 100,
+      "auc": 0.6501024619857576
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 200,
+      "auc": 0.6500544532966067
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 300,
+      "auc": 0.6495908163424592
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 400,
+      "auc": 0.6493195527138602
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 500,
+      "auc": 0.6486445710227787
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 600,
+      "auc": 0.6479408048956975
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 700,
+      "auc": 0.6472720702723485
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 800,
+      "auc": 0.6465793514009044
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 900,
+      "auc": 0.6458302955516834
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1000,
+      "auc": 0.6452140019262959
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1100,
+      "auc": 0.6445513480572811
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1200,
+      "auc": 0.6438407232885105
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1300,
+      "auc": 0.6433226641973159
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1400,
+      "auc": 0.6426248790098237
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "num_rounds": 1500,
+      "auc": 0.6421097613490053
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 100,
+      "auc": 0.6501753665420874
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 200,
+      "auc": 0.6501444235037294
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 300,
+      "auc": 0.6495732597633578
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 400,
+      "auc": 0.6488789783071006
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 500,
+      "auc": 0.6482045440948889
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 600,
+      "auc": 0.6474971546591758
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 700,
+      "auc": 0.646929833486047
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 800,
+      "auc": 0.646462456783859
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 900,
+      "auc": 0.645810269509051
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1000,
+      "auc": 0.6453015612234201
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1100,
+      "auc": 0.644847844653158
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1200,
+      "auc": 0.6444200377874696
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1300,
+      "auc": 0.6439121509204405
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1400,
+      "auc": 0.6433964945938269
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 1000,
+      "num_rounds": 1500,
+      "auc": 0.6431281013568826
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 100,
+      "auc": 0.6497419946204537
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 200,
+      "auc": 0.6501825160820005
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 300,
+      "auc": 0.650031407574179
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 400,
+      "auc": 0.6498181178184118
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 500,
+      "auc": 0.6494343892109495
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 600,
+      "auc": 0.6490992410074627
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 700,
+      "auc": 0.6487145180581947
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 800,
+      "auc": 0.6484627911462969
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 900,
+      "auc": 0.6482497793362046
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1000,
+      "auc": 0.6480688276216618
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1100,
+      "auc": 0.647671414579553
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1200,
+      "auc": 0.6474996502948674
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1300,
+      "auc": 0.6470753397494196
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1400,
+      "auc": 0.64683731049178
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 5000,
+      "num_rounds": 1500,
+      "auc": 0.646771496120642
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 100,
+      "auc": 0.6499927121682597
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 200,
+      "auc": 0.6491634196853288
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 300,
+      "auc": 0.6479675880293655
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 400,
+      "auc": 0.6468241406205053
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 500,
+      "auc": 0.6452514884721645
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 600,
+      "auc": 0.6440050631588309
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 700,
+      "auc": 0.6429439877515698
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 800,
+      "auc": 0.6415963199750141
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 900,
+      "auc": 0.6405192131178983
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1000,
+      "auc": 0.6393525966703333
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1100,
+      "auc": 0.638129356953602
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1200,
+      "auc": 0.6371131361563107
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1300,
+      "auc": 0.6361317416917068
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1400,
+      "auc": 0.6353050102081034
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "num_rounds": 1500,
+      "auc": 0.6346105208434072
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 100,
+      "auc": 0.6499841972694579
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 200,
+      "auc": 0.6488920442909214
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 300,
+      "auc": 0.6475975612156357
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 400,
+      "auc": 0.6462225753784968
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 500,
+      "auc": 0.6450306191385086
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 600,
+      "auc": 0.6439709420723997
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 700,
+      "auc": 0.6431134617051398
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 800,
+      "auc": 0.6422131138091446
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 900,
+      "auc": 0.6412757614825146
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1000,
+      "auc": 0.6405797931904471
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1100,
+      "auc": 0.6396194044885897
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1200,
+      "auc": 0.6388809302709038
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1300,
+      "auc": 0.6381671950209645
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1400,
+      "auc": 0.637352264310867
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 1000,
+      "num_rounds": 1500,
+      "auc": 0.6369492834754187
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 100,
+      "auc": 0.6497419946204537
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 200,
+      "auc": 0.6501825160820005
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 300,
+      "auc": 0.650031407574179
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 400,
+      "auc": 0.6498181178184118
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 500,
+      "auc": 0.6494343892109495
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 600,
+      "auc": 0.6490992410074627
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 700,
+      "auc": 0.6487145180581947
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 800,
+      "auc": 0.6484627911462969
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 900,
+      "auc": 0.6482497793362046
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1000,
+      "auc": 0.6480688276216618
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1100,
+      "auc": 0.647671414579553
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1200,
+      "auc": 0.6474996502948674
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1300,
+      "auc": 0.6470753397494196
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1400,
+      "auc": 0.64683731049178
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 5000,
+      "num_rounds": 1500,
+      "auc": 0.646771496120642
+    }
+  ]
+}

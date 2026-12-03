@@ -1,0 +1,44 @@
+{
+  "geography_logistic": {
+    "auc_without": 0.6494707840705988,
+    "auc_with_state": 0.6514304914949585,
+    "difference": {
+      "estimate": 0.0019597074243596913,
+      "lower": 0.001417859826546078,
+      "upper": 0.002465128307526329
+    }
+  },
+  "geography_lightgbm": {
+    "auc_without": 0.6505930937876581,
+    "auc_with_state": 0.6523221820808801,
+    "difference": {
+      "estimate": 0.0017290882932220475,
+      "lower": 0.0008329526725147224,
+      "upper": 0.0026402090684692066
+    }
+  },
+  "recalibration_logistic": {
+    "brier_raw": 0.14464007984279398,
+    "brier_platt": 0.14426926366321494,
+    "brier_isotonic": 0.14422969803041163
+  },
+  "recalibration_lightgbm": {
+    "brier_raw": 0.14437770912008435,
+    "brier_platt": 0.1441406832741105,
+    "brier_isotonic": 0.1441354340998126
+  },
+  "logistic_linear": {
+    "auc_splines": 0.6494707840705988,
+    "auc_linear": 0.6501054323924546
+  },
+  "feature_drop_auc": {
+    "fico": 0.02545089725104177,
+    "purpose": 0.006349824375274871,
+    "dti": 0.00582574568714167,
+    "home_ownership": 0.0020050869463872356,
+    "loan_to_income": 0.0013387176320526217,
+    "emp_years": 0.0007152846151406989,
+    "log_loan_amount": -0.0002752656991368285,
+    "log_income": -0.0002787567448857553
+  }
+}

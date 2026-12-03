@@ -1,0 +1,138 @@
+{
+  "chosen": "logistic",
+  "reason": "LightGBM not adopted: AUC gain 0.0011 is below the 0.01 margin",
+  "validation": {
+    "fico_only": {
+      "raw": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.16707565401417365,
+        "auc": 0.5799647705920036,
+        "gini": 0.15992954118400715,
+        "ks": 0.12161709433046014,
+        "brier": 0.14883770278341002,
+        "brier_reliability": 0.00034676832611180765,
+        "brier_resolution": 0.001951629797876348,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.12184027711575976,
+        "calibration_slope": 0.9971379360737963
+      },
+      "recalibrated": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.18441990765069605,
+        "auc": 0.5795870645191714,
+        "gini": 0.15917412903834283,
+        "ks": 0.12161709433046014,
+        "brier": 0.1485546843957437,
+        "brier_reliability": 5.321473941728944e-05,
+        "brier_resolution": 0.0019384017318825654,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.0004996937834391738,
+        "calibration_slope": 0.9883377764392728
+      }
+    },
+    "logistic": {
+      "raw": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.16747144367732125,
+        "auc": 0.6494707840705988,
+        "gini": 0.29894156814119754,
+        "ks": 0.21775883259107537,
+        "brier": 0.14464007984279398,
+        "brier_reliability": 0.0004442531509758821,
+        "brier_resolution": 0.006248605372177934,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.12170341799845358,
+        "calibration_slope": 1.0935272183894786
+      },
+      "recalibrated": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.1844339452160466,
+        "auc": 0.649239943410816,
+        "gini": 0.29847988682163207,
+        "ks": 0.21681199913220428,
+        "brier": 0.14426926366321494,
+        "brier_reliability": 4.120126057317315e-05,
+        "brier_resolution": 0.006225554115802779,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.00041758101224953866,
+        "calibration_slope": 0.9974598810810589
+      }
+    },
+    "lightgbm": {
+      "raw": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.1690795126584816,
+        "auc": 0.6505930937876581,
+        "gini": 0.3011861875753161,
+        "ks": 0.21947694693741626,
+        "brier": 0.14437770912008435,
+        "brier_reliability": 0.0002945667155286312,
+        "brier_resolution": 0.00632142287324368,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.11065186530960246,
+        "calibration_slope": 0.9932277436175317
+      },
+      "recalibrated": {
+        "n": 223102,
+        "default_rate": 0.18449408790598024,
+        "mean_predicted": 0.1844322366831969,
+        "auc": 0.6503623751756039,
+        "gini": 0.3007247503512078,
+        "ks": 0.21850669553725177,
+        "brier": 0.1441406832741105,
+        "brier_reliability": 2.6415823816414537e-05,
+        "brier_resolution": 0.006322023873767485,
+        "brier_uncertainty": 0.15045601943372067,
+        "calibration_intercept": 0.0004296624013162819,
+        "calibration_slope": 0.9978398201166351
+      }
+    }
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "auc": {
+      "fico_only": {
+        "estimate": 0.5799647705920036,
+        "lower": 0.5770010855065154,
+        "upper": 0.582839750080148
+      },
+      "logistic": {
+        "estimate": 0.6494707840705988,
+        "lower": 0.6466134726158458,
+        "upper": 0.6524383123981362
+      },
+      "lightgbm": {
+        "estimate": 0.6505930937876581,
+        "lower": 0.647702627880767,
+        "upper": 0.6536576597823496
+      }
+    },
+    "difference": {
+      "logistic-fico_only": {
+        "estimate": 0.0695060134785952,
+        "lower": 0.06660632045692907,
+        "upper": 0.07242986429041876
+      },
+      "lightgbm-fico_only": {
+        "estimate": 0.07062832319565449,
+        "lower": 0.06782171025822693,
+        "upper": 0.07356286164952394
+      },
+      "lightgbm-logistic": {
+        "estimate": 0.0011223097170592888,
+        "lower": 0.00042614185366218196,
+        "upper": 0.0018337487114550377
+      }
+    }
+  },
+  "brier_recalibrated": {
+    "fico_only": 0.1485546843957437,
+    "logistic": 0.14426926366321494,
+    "lightgbm": 0.1441406832741105
+  }
+}
